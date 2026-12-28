@@ -1,0 +1,56 @@
+/* Hallmark · macrostructure: Workbench (app, mobile-first) · tone: utilitario · anchor hue: naranja-rojo 35° · theme: custom (papel calido claro · Archivo + system-ui) */
+:root {
+  --color-paper: oklch(96% 0.012 85);
+  --color-paper-2: oklch(99% 0.005 85);
+  --color-paper-3: oklch(92% 0.015 85);
+  --color-ink: oklch(22% 0.012 60);
+  --color-ink-2: oklch(45% 0.015 60);
+  --color-ink-3: oklch(62% 0.015 60);
+  --color-rule: oklch(84% 0.015 80);
+  --color-accent: oklch(62% 0.19 35);
+  --color-accent-ink: oklch(99% 0.005 85);
+  --color-accent-soft: oklch(94% 0.05 40);
+  --color-ok: oklch(58% 0.14 150);
+  --color-ok-soft: oklch(94% 0.05 150);
+  --color-warn: oklch(72% 0.16 75);
+  --color-warn-soft: oklch(95% 0.07 85);
+  --color-bad: oklch(55% 0.19 25);
+  --color-bad-soft: oklch(94% 0.05 25);
+  --color-focus: oklch(55% 0.2 250);
+  --color-dark: oklch(22% 0.012 60);
+  --color-dark-ink: oklch(96% 0.012 85);
+
+  --font-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Mono", "Roboto Mono", Menlo, monospace;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.75rem;
+  --text-3xl: 2.25rem;
+
+  --space-2xs: 0.25rem;
+  --space-xs: 0.5rem;
+  --space-sm: 0.75rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --space-2xl: 3rem;
+
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-pill: 999px;
+  --rule: 1px solid var(--color-rule);
+
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --ease-in-out: cubic-bezier(0.45, 0, 0.15, 1);
+  --dur-fast: 120ms;
+  --dur-base: 200ms;
+
+  --tap: 48px;
+}

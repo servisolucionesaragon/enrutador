@@ -1,0 +1,11 @@
+node_modules
+dist
+.wrangler
+.dev.vars
+.env
+*.log
+Thumbs.db
+.cloudflare
+
+# Comandas reales de clientes: no se versionan
+fotos-ejemplo/

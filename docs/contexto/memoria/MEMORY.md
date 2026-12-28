@@ -1,0 +1,4 @@
+- [Mega Enrutador local working copy](mega-enrutador-local-copy.md) — Z: is a slow network share; work in C:\Users\yorbi\Proyectos\mega-enrutador and mirror back
+- [Mega Enrutador stack decisions](mega-enrutador-stack.md) — Google Maps Platform, Claude vision OCR, open link, Cloudflare free tier via cf CLI
+- [Mega Enrutador Google Cloud setup](mega-enrutador-google-cloud.md) — project id, enabled APIs, two keys, daily quota caps, 1 USD budget alert
+- [Mega Enrutador contexto del proyecto](mega-enrutador-contexto.md) — estado, operacion y cuentas viven en docs/contexto dentro de la carpeta del proyecto
