@@ -5,7 +5,7 @@ import { bindings, defineConfig } from "cf/config";
 // en produccion se suben con `npm run deploy -- --secrets-file .dev.vars`
 // o con `npx cf workers secrets update`.
 export default defineConfig({
-  // Cuenta de Cloudflare: la del equipo (ver el panel de Cloudflare).
+  // ID de la cuenta de Cloudflare. Cambialo por el tuyo (panel de Cloudflare, pagina de inicio).
   accountId: "fd0f690f5092f930047c35d0084cb507",
   worker: {
     name: "mega-enrutador",
@@ -19,7 +19,7 @@ export default defineConfig({
     },
     env: {
       // --- Datos de la tienda: origen y destino de todas las rutas ---
-      STORE_NAME: bindings.text("Mega Pizza Envigado"),
+      STORE_NAME: bindings.text("Tienda"),
       STORE_ADDRESS: bindings.text("Diagonal 39 # 33A Sur - 24, Envigado, Antioquia"),
       STORE_CITY: bindings.text("Envigado"),
       // Coordenadas de la tienda. Verificalas en Google Maps (clic derecho > copiar coordenadas).
@@ -41,6 +41,7 @@ export default defineConfig({
       GOOGLE_MAPS_SERVER_KEY: bindings.secret(),
 
       // Enlaces cortos para el domiciliario (KV, plan gratuito). Guarda la ruta 7 dias.
+      // Namespace de KV para los enlaces cortos. Crea el tuyo con `npx cf kv namespaces create` (ver README).
       ENLACES: bindings.kv({ id: "4f17eeaabf084d039d7c981ef158c87a" }),
 
       ASSETS: bindings.assets(),

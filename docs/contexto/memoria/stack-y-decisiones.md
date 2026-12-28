@@ -5,7 +5,7 @@ metadata:
   type: project
 ---
 
-Mega Enrutador es una PWA para celular de un restaurante de Envigado. Los domiciliarios fotografian las comandas (Rappi y POS propio) y reciben una ruta optimizada, con trafico, saliendo de la tienda.
+Mega Enrutador es una PWA para celular de uso general para negocios con domicilios. Los domiciliarios fotografian las comandas (Rappi y POS propio) y reciben una ruta optimizada, con trafico, saliendo de la tienda configurada.
 
 Decisiones tomadas (2026-12-13):
 - Google Maps Platform (Geocoding, Routes con trafico, Places New, Maps JS) en lugar de OpenStreetMap. Las direcciones colombianas y el trafico en vivo los maneja mejor Google.

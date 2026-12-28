@@ -29,6 +29,18 @@ Carpetas:
 
 ## Configuracion inicial (una sola vez)
 
+**Cada persona usa sus propias claves y su propia cuenta de Cloudflare.** Las claves cobran en la cuenta de quien las crea, asi que no compartas las tuyas ni las pegues en chats, capturas o codigo. Donde van cada una:
+
+| Dato | Donde se obtiene | Donde se guarda |
+| --- | --- | --- |
+| `ANTHROPIC_API_KEY` | <https://platform.claude.com/> > API keys | `.dev.vars` (local) y secreto de Cloudflare |
+| `GOOGLE_MAPS_SERVER_KEY` | Google Cloud Console > Credenciales | `.dev.vars` y secreto de Cloudflare |
+| `GOOGLE_MAPS_BROWSER_KEY` | Google Cloud Console > Credenciales | `.dev.vars` y secreto de Cloudflare |
+| `accountId` (ID de cuenta) | Panel de Cloudflare, columna derecha de la pagina de inicio | `cloudflare.config.ts`, campo `accountId` |
+| ID del namespace de KV | Lo devuelve `npx cf kv namespaces create` (ver paso 4) | `cloudflare.config.ts`, `ENLACES` |
+
+`.dev.vars` esta en `.gitignore`: nunca se sube a git. El archivo `cloudflare.config.ts` del repositorio tiene el `accountId` y el id de KV del autor original; **cambialos por los tuyos** antes de desplegar, o el despliegue caera en una cuenta que no es la tuya.
+
 ### 1. Google Maps Platform
 
 1. Entra a <https://console.cloud.google.com/>, crea un proyecto y activa la facturacion (Google exige tarjeta aunque el uso quede dentro de la cuota gratuita).
@@ -39,15 +51,23 @@ Carpetas:
 
 ### 2. API de Claude
 
-Crea una API key en <https://platform.claude.com/> (`ANTHROPIC_API_KEY`). El modelo se cambia en `cloudflare.config.ts` (`CLAUDE_MODEL`).
+Entra a <https://platform.claude.com/>, ve a **API keys**, crea una clave y copiala en `.dev.vars` como `ANTHROPIC_API_KEY`. La cuenta necesita saldo o un limite de gasto configurado. El modelo se cambia en `cloudflare.config.ts` (`CLAUDE_MODEL`).
 
 ### 3. Datos de la tienda
 
-En `cloudflare.config.ts` revisa `STORE_NAME`, `STORE_ADDRESS`, `STORE_LAT`, `STORE_LNG` (clic derecho en Google Maps sobre la tienda > copiar coordenadas) y la zona de reparto (`AREA_*`).
+En `cloudflare.config.ts` revisa `STORE_NAME`, `STORE_ADDRESS`, `STORE_LAT`, `STORE_LNG` (clic derecho en Google Maps sobre la tienda > copiar coordenadas) y la zona de reparto (`AREA_*`). `STORE_NAME` por defecto es "Tienda".
+
+### 4. Cuenta de Cloudflare y KV (para los enlaces cortos)
+
+1. Crea una cuenta gratuita en <https://dash.cloudflare.com/> y copia el **Account ID** a `accountId` en `cloudflare.config.ts`.
+2. Inicia sesion desde la carpeta del proyecto: `npx cf login`.
+3. Crea el namespace de KV (es gratis): `npx cf kv namespaces create --title mega-enrutador-enlaces`. Copia el id que devuelve y pegalo en `cloudflare.config.ts` en `ENLACES: bindings.kv({ id: "..." })`.
+
+Si no quieres enlaces cortos, puedes dejar el binding de KV sin usar; la app sigue funcionando con los enlaces largos.
 
 ## Desarrollo local
 
-> La carpeta de trabajo es `C:\Users\yorbi\Proyectos\mega-enrutador`. La copia en `Z:\SSA\Proyectos SSA\Mega Enrutador` es un espejo del codigo: `node_modules` no funciona en esa unidad de red (es muy lenta), asi que instala y ejecuta siempre desde la copia local.
+> Instala y ejecuta siempre desde una copia en tu disco local. Si el proyecto esta en una unidad de red, `node_modules` va muy lento.
 
 ```powershell
 npm install

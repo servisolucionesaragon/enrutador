@@ -208,7 +208,7 @@ ${state.busy ? `<div class="busybar">${esc(state.busy)}</div>` : ""}
     </div>
     ${field("address_street", "Direccion (via)", o.address_street, { placeholder: "Carrera 27AA # 36 Sur - 200" })}
     <div class="grid-2">
-      ${field("city", "Municipio", o.city, { placeholder: state.config?.storeName.includes("Envigado") ? "Envigado" : "" })}
+      ${field("city", "Municipio", o.city)}
       ${field("neighborhood", "Barrio", o.neighborhood)}
     </div>
     <div class="grid-2">

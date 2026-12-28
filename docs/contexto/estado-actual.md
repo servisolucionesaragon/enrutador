@@ -15,7 +15,7 @@ Ultima actualizacion: 2026-12-14.
 
 ## Cambios recientes (en orden)
 
-1. Mensaje de la app sin el nombre de la tienda (el app es de uso comun, no de Mega Pizza).
+1. La app ya no menciona ningun restaurante: es de uso general. El nombre de la tienda por defecto es "Tienda" (`STORE_NAME` en `cloudflare.config.ts`).
 2. Costos: fotos a 1280 px, Haiku con `thinking` desactivado en la lectura de comandas.
 3. Varias rutas guardadas en el telefono, con migracion de la ruta unica anterior.
 4. Enlace para el domiciliario: primero como hash comprimido, luego como enlace corto en KV.
